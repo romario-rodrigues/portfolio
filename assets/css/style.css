@@ -381,6 +381,11 @@ img { max-width: 100%; display: block; }
   font-size: .8rem; color: var(--text-muted); flex-shrink: 0;
 }
 .projeto-stars i { font-size: .75rem; }
+
+/* Elementos que o JS só mostra quando a API do GitHub responde */
+.hero-stats[hidden],
+.stat-item[hidden],
+.projeto-stars[hidden] { display: none; }
 .projeto-info > p {
   font-size: .84rem;
   color: var(--text-muted);
@@ -492,6 +497,8 @@ img { max-width: 100%; display: block; }
 }
 .contact-card h3 { font-size: 1rem; font-weight: 700; }
 .contact-card p { font-size: .85rem; color: var(--text-muted); }
+.contact-card .contact-email { color: var(--text); font-weight: 600; overflow-wrap: anywhere; }
+.contact-hint { font-size: .75rem; color: var(--text-muted); }
 .contact-arrow {
   position: absolute;
   top: 1.5rem; right: 1.5rem;

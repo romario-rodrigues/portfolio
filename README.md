@@ -1,8 +1,8 @@
 # 🚀 Portfólio de Desenvolvedor
 
-Um site de portfólio moderno, responsivo e interativo, desenvolvido para apresentar meus projetos e habilidades. O projeto consome a API do GitHub para carregar dados de perfil dinamicamente e conta com funcionalidades como troca de tema (Dark Mode) e animações suaves.
+Um site de portfólio moderno, responsivo e interativo, desenvolvido para apresentar meus projetos e habilidades. O projeto usa a API do GitHub para exibir estatísticas do perfil e conta com funcionalidades como troca de tema (Dark Mode) e animações suaves.
 
-🔗 **Acesse o projeto online:** [https://romario-rodrigues.github.io/portfolio/](https://romario-rodrigues.github.io/portfolio/)
+🔗 **Acesse o projeto online:** [https://www.romariorodriguesdev.com.br/](https://www.romariorodriguesdev.com.br/)
 
 ## 🖼️ Visualização
 
@@ -10,7 +10,7 @@ Um site de portfólio moderno, responsivo e interativo, desenvolvido para aprese
 
 ## 🛠️ Funcionalidades
 
-- **Integração com API:** Consome a API pública do GitHub para buscar foto, nome e biografia automaticamente.
+- **Integração com API:** Usa a API pública do GitHub para mostrar o número de repositórios, seguidores e estrelas (se a API falhar, os números ficam ocultos e o resto do site funciona normalmente).
 - **Dark Mode Persistente:** Alternância entre temas Claro e Escuro, salvando a preferência do usuário no `LocalStorage`.
 - **Glassmorphism:** Interface moderna utilizando efeitos de vidro fosco (backdrop-filter).
 - **Responsividade:** Layout adaptável para Mobile, Tablet e Desktop usando CSS Grid e Flexbox.

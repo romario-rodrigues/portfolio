@@ -1,67 +1,63 @@
 /* ========== CONFIG ========== */
+// Nome, bio, avatar e link do GitHub ficam fixos no index.html.
+// A API do GitHub é só um "extra" para mostrar os números (limite: 60 req/hora por IP).
 const usuarioGitHub = "romario-rodrigues";
 const urlAPI = `https://api.github.com/users/${usuarioGitHub}`;
-const reposURL = `https://api.github.com/users/${usuarioGitHub}/repos`;
+const reposURL = `https://api.github.com/users/${usuarioGitHub}/repos?per_page=100`;
 
-const avatar = document.getElementById("avatar");
-const nome = document.getElementById("nome");
-const bio = document.getElementById("bio");
-const linkPerfil = document.getElementById("link-perfil");
+const heroStats = document.querySelector(".hero-stats");
 
-function slug(text) {
-  return text
-    .toLowerCase()
-    .normalize("NFD")
-    .replace(/[\u0300-\u036f]/g, "")
-    .replace(/\s+/g, "_")
-    .replace(/[^a-z0-9_]/g, "")
-    .replace(/_+/g, "_")
-    .replace(/^_|_$/g, "");
+function mostrarStat(id, valor) {
+  const el = document.getElementById(id);
+  if (!el) return;
+  el.textContent = valor;
+  el.closest(".stat-item").hidden = false;
+  heroStats.hidden = false; // a linha só aparece se ao menos um número chegou
 }
 
 /* ========== GITHUB API ========== */
-async function carregarDados() {
+async function carregarPerfil() {
   try {
     const res = await fetch(urlAPI);
-    if (!res.ok) throw new Error("Usuário não encontrado");
+    if (!res.ok) throw new Error(`Perfil: HTTP ${res.status}`);
     const dados = await res.json();
-
-    avatar.src = dados.avatar_url;
-    nome.textContent = dados.name || dados.login;
-    bio.textContent = dados.bio || "Desenvolvedor apaixonado por automação e tecnologia.";
-    linkPerfil.href = dados.html_url;
-
-    document.getElementById("stat-repos").textContent = dados.public_repos;
-    document.getElementById("stat-followers").textContent = dados.followers;
-
-    // Busca repos para popular stars nos cards
-    const reposRes = await fetch(reposURL);
-    if (reposRes.ok) {
-      const repos = await reposRes.json();
-      const totalStars = repos.reduce((acc, r) => acc + r.stargazers_count, 0);
-      document.getElementById("star-total").textContent = totalStars;
-
-      // Atualiza contagem de stars em cada card de projeto
-      const mapa = {};
-      repos.forEach((r) => {
-        mapa[r.name] = r.stargazers_count;
-      });
-      document.querySelectorAll(".projeto-card").forEach((card) => {
-        const h3 = card.querySelector("h3");
-        if (!h3) return;
-        const repoSlug = slug(h3.textContent);
-        const stars = mapa[repoSlug];
-        if (stars !== undefined) {
-          const starEl = card.querySelector(".projeto-stars");
-          if (starEl) starEl.innerHTML = `<i class="fa-regular fa-star"></i> ${stars}`;
-        }
-      });
-    }
+    mostrarStat("stat-repos", dados.public_repos);
+    mostrarStat("stat-followers", dados.followers);
   } catch (err) {
-    console.error(err);
-    nome.textContent = "Romário Rodrigues";
-    bio.textContent = "Desenvolvedor apaixonado por automação e tecnologia.";
-    avatar.src = "https://cdn-icons-png.flaticon.com/512/753/753345.png";
+    console.warn("Não foi possível carregar o perfil do GitHub:", err);
+  }
+}
+
+async function carregarRepos() {
+  try {
+    const res = await fetch(reposURL);
+    if (!res.ok) throw new Error(`Repos: HTTP ${res.status}`);
+    const repos = await res.json();
+
+    const totalStars = repos.reduce((acc, r) => acc + r.stargazers_count, 0);
+    mostrarStat("star-total", totalStars);
+
+    // Mapa nome-do-repo (minúsculo) -> estrelas
+    const mapa = {};
+    repos.forEach((r) => {
+      mapa[r.name.toLowerCase()] = r.stargazers_count;
+    });
+
+    // Cada card descobre o repo pelo link "Repositório" (href)
+    document.querySelectorAll(".projeto-card").forEach((card) => {
+      const link = card.querySelector('.projeto-links a[href*="github.com/"]');
+      const starEl = card.querySelector(".projeto-stars");
+      if (!link || !starEl) return;
+      const partes = new URL(link.href).pathname.split("/").filter(Boolean);
+      const nomeRepo = (partes[1] || "").toLowerCase();
+      const stars = mapa[nomeRepo];
+      if (stars > 0) {
+        starEl.querySelector(".stars-num").textContent = stars;
+        starEl.hidden = false;
+      }
+    });
+  } catch (err) {
+    console.warn("Não foi possível carregar os repositórios do GitHub:", err);
   }
 }
 
@@ -135,7 +131,9 @@ if (btnCopiar) {
       await navigator.clipboard.writeText(email);
       mostrarToast();
     } catch (err) {
-      console.error("Erro ao copiar:", err);
+      // Sem acesso à área de transferência: abre o programa de e-mail
+      console.warn("Erro ao copiar, abrindo mailto:", err);
+      window.location.href = `mailto:${email}`;
     }
   });
 }
@@ -149,4 +147,5 @@ function mostrarToast() {
 document.getElementById("ano-footer").textContent = new Date().getFullYear();
 
 /* ========== BOOT ========== */
-carregarDados();
+carregarPerfil();
+carregarRepos();

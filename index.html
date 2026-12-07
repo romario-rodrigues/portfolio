@@ -43,6 +43,7 @@
             <a href="#inicio" class="nav-logo">R<span>.</span></a>
             <ul class="nav-links">
                 <li><a href="#inicio">Início</a></li>
+                <li><a href="#sobre">Sobre</a></li>
                 <li><a href="#projetos">Projetos</a></li>
                 <li><a href="#habilidades">Habilidades</a></li>
                 <li><a href="#contato">Contato</a></li>
@@ -99,6 +100,24 @@
         </a>
     </section>
 
+    <!-- ABOUT SECTION -->
+    <section id="sobre" class="section section-alt">
+        <div class="container">
+            <div class="section-header reveal">
+                <span class="section-badge">Sobre mim</span>
+                <h2 class="section-title">Quem sou eu</h2>
+            </div>
+            <div class="sobre-conteudo reveal">
+                <p>Trabalho com tecnologia em um cartório de registro de imóveis, onde uso Python para automatizar processos e criar ferramentas para a rede interna. Gosto de entender o problema, resolver e deixar tudo documentado. Procuro oportunidades em suporte/infra Linux ou desenvolvimento Python júnior, remoto ou presencial.</p>
+                <ul class="sobre-tags" aria-label="Vagas de interesse">
+                    <li><i class="fa-brands fa-linux"></i> Suporte / Infra Linux</li>
+                    <li><i class="fa-brands fa-python"></i> Desenvolvedor Python Júnior</li>
+                    <li><i class="fa-solid fa-location-dot"></i> Remoto ou presencial</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
     <!-- PROJECTS SECTION -->
     <section id="projetos" class="section">
         <div class="container">
@@ -107,6 +126,7 @@
                 <h2 class="section-title">Meus Trabalhos</h2>
                 <p class="section-subtitle">Confira os projetos que desenvolvi para estudar e resolver problemas reais.</p>
             </div>
+            <h3 class="subtitulo-projetos reveal"><i class="fa-solid fa-star"></i> Em destaque</h3>
             <div class="grade-projetos">
 
                 <!-- telegram_script -->
@@ -133,19 +153,17 @@
 
                 <!-- sitecardapio-hamburgueria -->
                 <div class="projeto-card reveal">
-                    <div class="projeto-preview">
-                        <div class="projeto-thumb">
-                            <i class="fa-solid fa-burger"></i>
-                        </div>
+                    <div class="projeto-preview com-print">
+                        <img src="assets/img/projetos/cardapio.jpg" alt="Captura de tela do projeto Cardápio Digital" width="800" height="500" loading="lazy">
                     </div>
                     <div class="projeto-info">
                         <div class="projeto-info-top">
                             <h3>Cardápio Digital</h3>
                             <a href="https://github.com/romario-rodrigues/sitecardapio-hamburgueria" target="_blank" rel="noopener" class="projeto-stars" hidden><i class="fa-regular fa-star"></i> <span class="stars-num">0</span></a>
                         </div>
-                        <p>Aplicação web interativa para pedidos de hamburgueria com carrinho de compras dinâmico.</p>
+                        <p>Site de cardápio para hamburgueria feito com Django e Bootstrap 5, com página de detalhes para cada produto.</p>
                         <div class="projeto-techs">
-                            <span>Python</span><span>HTML</span><span>CSS</span><span>Web</span>
+                            <span>Python</span><span>Django</span><span>Bootstrap</span><span>HTML</span>
                         </div>
                         <div class="projeto-links">
                             <a href="https://github.com/romario-rodrigues/sitecardapio-hamburgueria" target="_blank" rel="noopener"><i class="fa-brands fa-github"></i> Repositório</a>
@@ -175,8 +193,13 @@
                     </div>
                 </div>
 
+            </div>
+
+            <h3 class="subtitulo-projetos reveal"><i class="fa-solid fa-book-open"></i> Outros estudos</h3>
+            <div class="grade-projetos grade-estudos">
+
                 <!-- caixasupermercado -->
-                <div class="projeto-card reveal">
+                <div class="projeto-card projeto-compacto reveal">
                     <div class="projeto-preview">
                         <div class="projeto-thumb">
                             <i class="fa-solid fa-cash-register"></i>
@@ -198,11 +221,9 @@
                 </div>
 
                 <!-- telaDeLogin -->
-                <div class="projeto-card reveal">
-                    <div class="projeto-preview">
-                        <div class="projeto-thumb">
-                            <i class="fa-solid fa-right-to-bracket"></i>
-                        </div>
+                <div class="projeto-card projeto-compacto reveal">
+                    <div class="projeto-preview com-print">
+                        <img src="assets/img/projetos/tela-de-login.jpg" alt="Captura de tela do projeto Tela de Login" width="800" height="500" loading="lazy">
                     </div>
                     <div class="projeto-info">
                         <div class="projeto-info-top">
@@ -215,16 +236,15 @@
                         </div>
                         <div class="projeto-links">
                             <a href="https://github.com/romario-rodrigues/telaDeLogin" target="_blank" rel="noopener"><i class="fa-brands fa-github"></i> Repositório</a>
+                            <a href="https://romario-rodrigues.github.io/telaDeLogin/" target="_blank" rel="noopener"><i class="fa-solid fa-arrow-up-right-from-square"></i> Ver ao vivo</a>
                         </div>
                     </div>
                 </div>
 
                 <!-- recriandolayoutchat -->
-                <div class="projeto-card reveal">
-                    <div class="projeto-preview">
-                        <div class="projeto-thumb">
-                            <i class="fa-solid fa-comments"></i>
-                        </div>
+                <div class="projeto-card projeto-compacto reveal">
+                    <div class="projeto-preview com-print">
+                        <img src="assets/img/projetos/layout-chat.jpg" alt="Captura de tela do projeto Layout de Chat" width="800" height="500" loading="lazy">
                     </div>
                     <div class="projeto-info">
                         <div class="projeto-info-top">
@@ -237,16 +257,15 @@
                         </div>
                         <div class="projeto-links">
                             <a href="https://github.com/romario-rodrigues/recriandolayoutchat" target="_blank" rel="noopener"><i class="fa-brands fa-github"></i> Repositório</a>
+                            <a href="https://romario-rodrigues.github.io/recriandolayoutchat/" target="_blank" rel="noopener"><i class="fa-solid fa-arrow-up-right-from-square"></i> Ver ao vivo</a>
                         </div>
                     </div>
                 </div>
 
                 <!-- recreating_spotify -->
-                <div class="projeto-card reveal">
-                    <div class="projeto-preview">
-                        <div class="projeto-thumb">
-                            <i class="fa-brands fa-spotify"></i>
-                        </div>
+                <div class="projeto-card projeto-compacto reveal">
+                    <div class="projeto-preview com-print">
+                        <img src="assets/img/projetos/spotify.jpg" alt="Captura de tela do projeto Spotify Clone" width="800" height="500" loading="lazy">
                     </div>
                     <div class="projeto-info">
                         <div class="projeto-info-top">
@@ -259,16 +278,15 @@
                         </div>
                         <div class="projeto-links">
                             <a href="https://github.com/romario-rodrigues/recreating_spotify" target="_blank" rel="noopener"><i class="fa-brands fa-github"></i> Repositório</a>
+                            <a href="https://romario-rodrigues.github.io/recreating_spotify/" target="_blank" rel="noopener"><i class="fa-solid fa-arrow-up-right-from-square"></i> Ver ao vivo</a>
                         </div>
                     </div>
                 </div>
 
                 <!-- tecblog -->
-                <div class="projeto-card reveal">
-                    <div class="projeto-preview">
-                        <div class="projeto-thumb">
-                            <i class="fa-solid fa-newspaper"></i>
-                        </div>
+                <div class="projeto-card projeto-compacto reveal">
+                    <div class="projeto-preview com-print">
+                        <img src="assets/img/projetos/tecblog.jpg" alt="Captura de tela do projeto TecBlog" width="800" height="500" loading="lazy">
                     </div>
                     <div class="projeto-info">
                         <div class="projeto-info-top">
@@ -281,6 +299,7 @@
                         </div>
                         <div class="projeto-links">
                             <a href="https://github.com/romario-rodrigues/tecblog" target="_blank" rel="noopener"><i class="fa-brands fa-github"></i> Repositório</a>
+                            <a href="https://romario-rodrigues.github.io/tecblog/" target="_blank" rel="noopener"><i class="fa-solid fa-arrow-up-right-from-square"></i> Ver ao vivo</a>
                         </div>
                     </div>
                 </div>
@@ -317,6 +336,60 @@
                 </div>
                 <div class="skill-box reveal">
                     <div class="skill-icon-wrap">
+                        <i class="fa-brands fa-docker"></i>
+                    </div>
+                    <span>Docker</span>
+                </div>
+                <div class="skill-box reveal">
+                    <div class="skill-icon-wrap">
+                        <i class="fa-solid fa-key"></i>
+                    </div>
+                    <span>SSH</span>
+                </div>
+                <div class="skill-box reveal">
+                    <div class="skill-icon-wrap">
+                        <i class="fa-solid fa-network-wired"></i>
+                    </div>
+                    <span>Redes (DHCP, DNS)</span>
+                </div>
+                <div class="skill-box reveal">
+                    <div class="skill-icon-wrap">
+                        <i class="fa-solid fa-shield-halved"></i>
+                    </div>
+                    <span>VPN / Tailscale</span>
+                </div>
+                <div class="skill-box reveal">
+                    <div class="skill-icon-wrap">
+                        <i class="fa-brands fa-raspberry-pi"></i>
+                    </div>
+                    <span>Raspberry Pi & Servidores</span>
+                </div>
+                <div class="skill-box reveal">
+                    <div class="skill-icon-wrap">
+                        <i class="fa-solid fa-server"></i>
+                    </div>
+                    <span>Apache</span>
+                </div>
+                <div class="skill-box reveal">
+                    <div class="skill-icon-wrap">
+                        <i class="fa-brands fa-windows"></i>
+                    </div>
+                    <span>Windows & Active Directory</span>
+                </div>
+                <div class="skill-box reveal">
+                    <div class="skill-icon-wrap">
+                        <i class="fa-solid fa-database"></i>
+                    </div>
+                    <span>MySQL</span>
+                </div>
+                <div class="skill-box reveal">
+                    <div class="skill-icon-wrap">
+                        <i class="fa-solid fa-gears"></i>
+                    </div>
+                    <span>Automação</span>
+                </div>
+                <div class="skill-box reveal">
+                    <div class="skill-icon-wrap">
                         <i class="fa-brands fa-github"></i>
                     </div>
                     <span>Git & GitHub</span>
@@ -329,21 +402,9 @@
                 </div>
                 <div class="skill-box reveal">
                     <div class="skill-icon-wrap">
-                        <i class="fa-solid fa-gears"></i>
-                    </div>
-                    <span>Automação</span>
-                </div>
-                <div class="skill-box reveal">
-                    <div class="skill-icon-wrap">
                         <i class="fa-brands fa-js"></i>
                     </div>
                     <span>JavaScript</span>
-                </div>
-                <div class="skill-box reveal">
-                    <div class="skill-icon-wrap">
-                        <i class="fa-solid fa-database"></i>
-                    </div>
-                    <span>APIs & Data</span>
                 </div>
             </div>
         </div>
